@@ -1,0 +1,109 @@
+services:
+  external-apis:
+    image: wiremock/wiremock:3.5.2
+    ports:
+      - "1080:8080"
+    environment:
+      WIREMOCK_OPTIONS: "--verbose"
+    volumes:
+      - ./wiremock:/home/wiremock
+  database:
+    image: postgres:15-alpine3.21
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    user: postgres
+    environment:
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - ./db/create-database.sql:/docker-entrypoint-initdb.d/create-database.sql
+      - db-data:/var/lib/postgresql/data
+      - ./db/:/db/
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.5.0
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    depends_on:
+      - zookeeper
+    ports:
+      - 9092:9092
+    expose:
+      - 29092
+    healthcheck:
+      test: [ "CMD", "nc", "-vz", "localhost", "9092" ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:29092,PLAINTEXT_HOST://localhost:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  init-kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    depends_on:
+      - kafka
+    entrypoint: ["/bin/sh", "-c"]
+    command: |
+      "
+      # blocks until kafka is reachable
+      kafka-topics --bootstrap-server kafka:29092 --list
+
+      echo -e 'Creating kafka topics'
+      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic product-compositions --replication-factor 1 --partitions 1
+      kafka-topics --bootstrap-server kafka:29092 --create --if-not-exists --topic product-impacts --replication-factor 1 --partitions 1
+
+      echo -e 'Successfully created the following topics:'
+      kafka-topics --bootstrap-server kafka:29092 --list
+      "
+  akhq:
+    image: tchiotludo/akhq
+    restart: unless-stopped
+    depends_on:
+      - kafka
+    ports:
+      - "9000:8080"
+    environment:
+      AKHQ_CONFIGURATION: |
+        akhq:
+          pagination:
+            page-size: 50
+          connections:
+            docker-kafka-server:
+              properties:
+                 bootstrap.servers: "kafka:29092"
+  pgadmin:
+    image: dpage/pgadmin4:8.14
+    environment:
+      PGADMIN_DEFAULT_EMAIL: unused@zenika.com
+      PGADMIN_DEFAULT_PASSWORD: unused
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+    volumes:
+       - pgadmin:/var/lib/pgadmin
+    ports:
+      - 5050:80
+    restart: unless-stopped
+    configs:
+      - source: servers.json
+        target: /pgadmin4/servers.json
+    entrypoint: >
+      sh -c "echo 'database:5432:*:postgres:postgres' > /var/lib/pgadmin/.pgpass && chmod 600 /var/lib/pgadmin/.pgpass && chown 5050:0 /var/lib/pgadmin/.pgpass  && /entrypoint.sh"
+
+volumes:
+  db-data:
+  pgadmin:
+
+configs:
+  servers.json:
+    file: ./db/servers.json
