@@ -95,6 +95,7 @@ services:
       PGADMIN_DEFAULT_PASSWORD: unused
       PGADMIN_CONFIG_SERVER_MODE: 'False'
       PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: 'False'
+      PGADMIN_CONFIG_WTF_CSRF_ENABLED: 'False'
     volumes:
        - pgadmin:/var/lib/pgadmin
     ports:
