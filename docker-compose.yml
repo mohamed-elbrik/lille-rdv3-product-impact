@@ -53,7 +53,7 @@ services:
     image: confluentinc/cp-kafka:7.5.0
     depends_on:
       - kafka
-    entrypoint: ["/bin/sh", "-c"]
+    entrypoint: ["/bin/bash", "-c"]
     command: |
       "
       # blocks until kafka is reachable
@@ -65,6 +65,12 @@ services:
 
       echo -e 'Successfully created the following topics:'
       kafka-topics --bootstrap-server kafka:29092 --list
+
+      kafka-console-producer --bootstrap-server kafka:29092 --topic product-compositions --property 'parse.key=true' --property 'key.separator=|' <<< 'P059|{"materials":null}'
+      kafka-console-producer --bootstrap-server kafka:29092 --topic product-compositions --property 'parse.key=true' --property 'key.separator=|' <<< 'P123|{"materials":[{"id":"WOOD","weightInGram":500},{"id":"STEEL","weightInGram":500},{"id":"FABRIC","weightInGram":100}]}'
+      kafka-console-producer --bootstrap-server kafka:29092 --topic product-compositions --property 'parse.key=true' --property 'key.separator=|' <<< 'P456|{"materials":[{"id":"STEEL","weightInGram":1200},{"id":"WOOD","weightInGram":700}]}'
+      kafka-console-producer --bootstrap-server kafka:29092 --topic product-compositions --property 'parse.key=true' --property 'key.separator=|' <<< 'P789|{"materials":[{"id":"PLASTIC","weightInGram":500},{"id":"FABRIC","weightInGram":250},{"id":"RUBBER","weightInGram":100},{"id":"GLASS","weightInGram":300}]}'
+      echo 'published product composition messages'
       "
   akhq:
     image: tchiotludo/akhq

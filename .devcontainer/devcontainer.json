@@ -1,0 +1,28 @@
+{
+	"name": "Debian",
+	"dockerComposeFile": ["../docker-compose.yml", "docker-compose.extend.yml"],
+	"service": "java",
+  	"workspaceFolder": "/workspace",
+  	"shutdownAction": "stopCompose",
+	"postStartCommand": "find -name application.properties -exec sed -i 's/localhost:9092/kafka:29092/g' {} \\;find -name application.properties -exec sed -i 's/localhost:5432/database:5432/g' {} \\;",
+	"features": {
+		"ghcr.io/devcontainers-contrib/features/maven-sdkman:2": {
+			"version": "latest",
+			"jdkVersion": "21",
+			"jdkDistro": "tem"
+		}
+	},
+	"customizations": {
+		"vscode": {
+			"settings": {
+				"java.server.launchMode": "Standard",
+				"redhat.telemetry.enabled": false,
+				"java.maven.downloadSources": true
+			},
+			"extensions": [
+				"vscjava.vscode-java-pack"
+			]
+		}
+	},
+	"forwardPorts": [9000,5050]
+}
