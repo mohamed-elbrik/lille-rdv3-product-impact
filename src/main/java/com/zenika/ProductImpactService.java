@@ -28,6 +28,10 @@ public class ProductImpactService {
         ProductComposition productComposition = productCompositionService.getProductComposition(productId);
         List<MaterialImpactEntity> materialImpactsPerKg = em.createQuery("from MaterialImpactEntity", MaterialImpactEntity.class).getResultList();
 
+        return evaluate(productComposition, materialImpactsPerKg);
+    }
+
+    private ProductImpact evaluate(ProductComposition productComposition, List<MaterialImpactEntity> materialImpactsPerKg) {
         BigDecimal co2KgEquivalent = BigDecimal.ZERO;
         BigDecimal waterUseLiter = BigDecimal.ZERO;
         BigDecimal fossilResourcesUseMJ = BigDecimal.ZERO;

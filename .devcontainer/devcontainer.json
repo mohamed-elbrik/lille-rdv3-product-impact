@@ -4,7 +4,7 @@
 	"service": "java",
   	"workspaceFolder": "/workspace",
   	"shutdownAction": "stopCompose",
-	"postStartCommand": "find -name application.properties -exec sed -i 's/localhost:9092/kafka:29092/g' {} \\;find -name application.properties -exec sed -i 's/localhost:5432/database:5432/g' {} \\;",
+	"postStartCommand": "/bin/bash .devcontainer/replace_urls.sh",
 	"features": {
 		"ghcr.io/devcontainers-contrib/features/maven-sdkman:2": {
 			"version": "latest",
