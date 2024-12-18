@@ -43,7 +43,7 @@ Then, all materials have an impact per kg:
 
 The impacts of the product above is:
 
-- `(0.2 * 1) + (2   * 0.5) = 2.2` co2 kg equivalent
+- `(0.2 * 1) + (2   * 0.5) = 1.2` co2 kg equivalent
 - `(30  * 1) + (140 * 0.5) = 100` water use in liter
 - `(5   * 1) + (36  * 0.5) = 23` fossil resources use in MJ
 
