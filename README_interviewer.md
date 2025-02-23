@@ -36,12 +36,15 @@ Pour la version hors-ligne, il faut une version pas trop vieille de docker d'ins
         - `As an environmental expert, I want every product that contains STEEL to have an additional 50MJ impact in fossil resource in order to have a more precise footprint.`
 - *Tu sais définir une architecture technique simple*
     - lors de la partie 2:
-        - les ingénieurs produit se plaignent de la lenteur de l'application - que faire pour l'améliorer ? (parler de cache, du topic kafka `product-compositions`)
+        - les ingénieurs produit (qui sont les utilisateurs finaux) se plaignent de la lenteur de l'application - que faire pour l'améliorer ? (parler de cache, du topic kafka `product-compositions`)
         - le business veut maintenant pouvoir calculer l'impact de tous les produits. (parler de charge, de batchs, de récupération/exposition des données)
+
+En fonction de ce que l'on voudra tester chez le candidat/la candidate (incluant par exemple certains points abordés mais non approfondis en RDV2), on peut choisir entre plusieurs déroulés pour l'entretien:
 
 ## Exemples de déroulement d'entretiens
 
-Roman et Rémi font passer l'entretien à Juliette qui a l'habitude d'IntelliJ
+##### Roman et Rémi font passer l'entretien à Juliette qui a l'habitude d'IntelliJ
+
 - 17h00: début de l'entretien, on demande à Juliette de cloner le repo candidat et de lancer le docker-compose
 - 17h02: tour de table, Roman et Rémi se présentent, puis Juliette
 - 17h07: on vérifie que tous les services du docker-compose sont bien lancés, et on dit à Juliette de lire la consigne dans le README
@@ -50,13 +53,16 @@ Roman et Rémi font passer l'entretien à Juliette qui a l'habitude d'IntelliJ
 - 17h45: Juliette n'a pas fini d'implémenter la partie Kafka, Roman et Rémi enchaînent sur la 2e partie, et demandent à Juliette son avis sur la conception concernant le re-calcul global de tous les produits.
 - 17h55: Après cette discussion, tout le monde debriefe l'entretien.
 
-Mohamed et Laurent font passer l'entretien à Max, qui n'est pas géné par vscode
+##### Mohamed et Laurent font passer l'entretien à Max, qui n'est pas géné par vscode
+
 - 17h00: début de l'entretien, on demande à Max de cliquer sur le bouton "create codespace" du repo candidat
 - 17h02: tour de table, Mohamed et Laurent se présentent, puis Max
 - 17h07: on vérifie que tous les services du docker-compose sont bien lancés et que les extensions Java sont bien activées, et on dit à Max de lire la consigne dans le README
 - 17h20: Max a fini de lire la consigne et de poser ses questions. Il commence l'implémentation de l'algorithme d'évaluation.
 - 17h45: Max a fini d'implémenter. Comme il ne reste pas beaucoup de temps, Mohamed et Laurent enchaînent sur la 2e partie, et demandent à Max son avis sur comment améliorer les performances de l'application
 - 17h55: Après cette discussion, tout le monde debriefe l'entretien.
+
+[![](https://mermaid.ink/img/pako:eNqNk71u2zAQgF_lwCUqEMO7BwNF3aFbgWaq1OEsnmzG_AN_krRx3id-Dr1Yj5Jl1UaGeuIdvzvyPsqvonWSxEp02j23ewwJHjaNBf4pGxNqXdVfAmFSzoLMUOjosaWldO2BwqJ1xrtIkP2vT2NdSlX94HIASZBwq2npQ3-KZNO5C4G-oxc38cHlRFX9zXjdn8wVhuPmhcyawc-PnAN5ly1B6N93msD0p6QoTNwBuwNW9Vf75BT3iVDOz5obR5Bo4whMtKfQVfX34La6fzdUDi6padtgjOwAdZs1kB3iy40kbYMiLt-Mi5K_sgeLxZqNTGaG8Dj5oABe5wgug3FcwEMp27kIMasntKkIYE65oFJ_GvSjlUpiWo52ppCOo6h_hPJJi_UxsaDI4-ThMch4dkF8MZuOw5DXBevjx2TxfksWC38-YAe183MNA88nDbs3uQtWzN5ic-4_p5oLymrocX6k-bWvs-JeGAoGleS_wWuhGpH2ZKgRK15K6pC_nUY09o1RzMn9-G1bsUoh073IvvjfKNwFNFOS77rbi1WHOnLk0f50zpzjt79fazGM)](https://mermaid.live/edit#pako:eNqNk0tu2zAQQK8y4CYqEMN7LwwUdRfdFWhWlboYiyObMX_gJ_1EuU98Dl2sQymyaiOLekXOvCE5b-Rn0TpJYiM67X62RwwJHnaNBf4pGxNqXdWfAmFSzoLMUOjosaW1dO2Jwqp1xrtIkP2PD1NdSlX94HIASZBwr2ntw3COZNPbKQT6jn65mQ8uJ6rqL8br4WyuMJySFzJrBj8-cgzkXbYEYXg9aAIznJOiMHMn7E5Y1Z_tk1N8ToRyf9Z8cASJNk7ATHsKXVV_DW6vh1dD5eISmtMGY2QHqNusgey4v7xI0j4o4vLdtCjxK3uwWm3ZyGxm3PazDwrgdY7gMhjHBdyUsp2LELN6QpuKAOaUCyoN51E_WqkkpvVkZ95SP4n6RyjftNr2iQVFbiePwyDj2QXxw2zqxyavC7b9-2TxfksWC3_eYUe1y7jGhpebxuxN7IIVs7fYEvvPrpaCshrPeBvSMu3rqLgXhoJBJflv8FyoRqQjGWrEhpeSOuRvpxGNfWEUc3LffttWbFLIdC-yL_53Cg8Bjdh0qCNH-bGH42Xn0X53bs6-_AWO-DHX)
 
 ## Résultats attendus pour le calcul de chaque produit
 
@@ -70,6 +76,4 @@ Mohamed et Laurent font passer l'entretien à Max, qui n'est pas géné par vsco
 
 Le produit `P059` n'a pas de material et doit donc provoquer une erreur.
 
-## Schéma d'archi (qui peut être montré sur demande)
-
-[![](https://mermaid.ink/img/pako:eNp1kd1OAjEQhV9l0itI4AX2wmjEC6ImRL2ScjG7nd1tbDu1PxoDvLvlZwFN6FU7c745Pe1aNKxIVKI1_N30GBI8vUgHZeVIYbRcBFa5SUCu044orMaHLn2hyZg4LB-GHdwt5qtD1x-oE33P1nPUSbO7UKl6OXrGREGjgbn1WJQzTFhjpPFR01j_xl43t2uIPXqqQGGcgMGaTAVSHJ2mzdkhwiO2Hwhpx0kBW-nOiWA6vdkE-swUUxzuCXpvvjmn-hdyT3VUiEufzcD_Cb3X-lwbHXsqmiHB1ZF2eIKWOfmgXSqUqqUTE2EpWNSqfNB6x0uRerIkxS66ohazSVJIty1SzIlff1wjqhQyTUT2qgyeaewCWlG1aGKpBs5dfzp5dO_MQ3f7C3qduQE?type=png)](https://mermaid.live/edit#pako:eNp1kd1OAjEQhV9l0itI4AX2wmjEC6ImRL2ScjG7nd1tbDu1PxoDvLvlZwFN6FU7c745Pe1aNKxIVKI1_N30GBI8vUgHZeVIYbRcBFa5SUCu044orMaHLn2hyZg4LB-GHdwt5qtD1x-oE33P1nPUSbO7UKl6OXrGREGjgbn1WJQzTFhjpPFR01j_xl43t2uIPXqqQGGcgMGaTAVSHJ2mzdkhwiO2Hwhpx0kBW-nOiWA6vdkE-swUUxzuCXpvvjmn-hdyT3VUiEufzcD_Cb3X-lwbHXsqmiHB1ZF2eIKWOfmgXSqUqqUTE2EpWNSqfNB6x0uRerIkxS66ohazSVJIty1SzIlff1wjqhQyTUT2qgyeaewCWlG1aGKpBs5dfzp5dO_MQ3f7C3qduQE)
+Attention, dans la base les masses sont exprimées en kg, alors qu'elles sont en grammes pour la product-composition-api! La conversion peut-être l'occasion d'échanger à propos des `BigDecimal`.

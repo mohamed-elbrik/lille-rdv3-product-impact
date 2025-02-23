@@ -1,0 +1,33 @@
+name: Update candidate repository
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "workspace/**"
+
+permissions:
+  contents: write  # Allows writing to the candidate repository
+
+jobs:
+  sync-subfolder:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Fetch full history to preserve commits
+
+      - name: Extract history
+        env:
+          SUBFOLDER: "workspace"
+        run: |
+          git filter-repo --path $SUBFOLDER --force || \
+          (pip install git-filter-repo && git filter-repo --path $SUBFOLDER --force)
+
+      - name: Push to Candidate Repository
+        run: |
+          git remote add target https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/Zenika/lille-rdv3-product-impact-candidate.git
+          git push target HEAD:main --force

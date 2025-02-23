@@ -23,7 +23,7 @@ import jakarta.persistence.Id;
  * }
  */
 @Entity
-public class MyEntity {
+public class ExampleEntity {
     @Id
     @GeneratedValue
     public Long id;
