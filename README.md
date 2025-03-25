@@ -12,6 +12,18 @@ Le candidat/la candidate doit savoir coder en Java.
 Pour la version codespace/en ligne, il faut que VSCode ne soit pas un repoussoir.
 Pour la version hors-ligne, il faut une version pas trop vieille de docker d'installée et Java 21+ avec Maven.
 
+## Comment utiliser cet exercice
+
+L'exercice est (volontairement) trop long pour rentrer dans un créneau d'entretien d'une bonne heure.
+En préparation de l'entretien, il faut que les recruteurs/recruteuses : 
+
+- sélectionnent 5 ou 6 capacités parmi celles plus bas (par exemple en se basant sur des recommandations du RDV2)
+- créént un nouveau repo github, mix entre les dossiers `solution` et `workspace`, et qui contient déjà toutes les solutions pour les capacités que l'on ne cherche pas à vérifier
+    - le nom du repo ne doit pas contenir le nom de la personne qui passe l'entretien
+    - après l'entretien, ce repo peut être supprimé
+
+Les capacités selectonnées peuvent servir de base à une partie du compte-rendu.
+
 ## Capacités que peut permettre d'évaluer cet exercice
 
 - *Tu as une écoute active / tu comprends les besoins, tu poses des questions pour valider ta compréhension et challenger de manière constructive les propositions*
@@ -41,16 +53,26 @@ Pour la version hors-ligne, il faut une version pas trop vieille de docker d'ins
 
 Au niveau technique :
 
-- écriture d'un algorithme de calcul simple / gestion des précisions (double vs BigDecimal, ...) : implémentation de la règle de calcul
-- gestion des cas d'erreurs / limites : le produit P059 a une liste de matériaux à `null`
-- TDD : évolution de la règle métier avec l'impact aggravé du matériau STEEL
-- récupération de valeurs en base SQL : partie DAO
-- récupération de valeurs par API REST (configuration du client HTTP, validation des retours, ...) : partie appel de l'API product
-- REST (conception des routes, définition de controllers) : partie controller
-- Kafka : consommation des messages de l'API product, envoi des messages de résultat
-- tests unitaires : sur la règle de calcul pour un cas simple, sur la route REST pour des tests plus compliqués à mettre en place
-- observabilité : la question peut être posée à tout moment
-- performance : la question peut être posée quand l'architecture de base est comprise par le candidat, et les éventuelles solutions peuvent être implémentées dès que la route de calcul est fonctionelle (à noter : dans le wiremock de la product-api, un délai simulant des lenteurs, d'une ou deux secondes a été ajouté)
+- *écriture d'un algorithme de calcul simple / gestion des précisions (double vs BigDecimal, ...)*
+    - implémentation de la règle de calcul
+- *gestion des cas d'erreurs / limites*
+    - le produit P059 a une liste de matériaux à `null`
+- *TDD*
+    - évolution de la règle métier avec l'impact aggravé du matériau STEEL
+- *récupération de valeurs en base SQL*
+    - partie DAO
+- *récupération de valeurs par API REST (configuration du client HTTP, validation des retours, ...)*
+    - partie appel de l'API product
+- *REST (conception des routes, définition de controllers)*
+    - partie controller
+- *Kafka*
+    - consommation des messages de l'API product, envoi des messages de résultat
+- *tests unitaires*
+    - sur la règle de calcul pour un cas simple, sur la route REST pour des tests plus compliqués à mettre en place
+- *observabilité*
+    - la question peut être posée à tout moment
+- *performance*
+    - la question peut être posée quand l'architecture de base est comprise par le candidat, et les éventuelles solutions peuvent être implémentées dès que la route de calcul est fonctionelle (à noter : dans le wiremock de la product-api, un délai simulant des lenteurs, d'une ou deux secondes a été ajouté)
 
 En fonction de ce que l'on voudra tester chez le candidat/la candidate (incluant par exemple certains points abordés mais non approfondis en RDV2), l'entretien suivra donc des déroulés différents.
 Il est conseillé de créer un nouveau repo git dédié pour le candidat/la candidate.
@@ -67,6 +89,8 @@ Il est conseillé de créer un nouveau repo git dédié pour le candidat/la cand
 - 17h45 : Juliette n'a pas fini d'implémenter la partie Kafka, Roman et Rémi enchaînent sur la 2e partie, et demandent à Juliette son avis sur la conception concernant le re-calcul global de tous les produits.
 - 17h55 : Après cette discussion, tout le monde debriefe l'entretien.
 
+[![](https://mermaid.ink/img/pako:eNpVUbty3DAM_BUMi1iZ8Y1nXKpI40vh2q4spYBJ6I5zJMDhw3bi8wfdd9yPmZQiP1QRwC6wu3pVWgypXk1OnvUeY4b77chQP8spo3PdoJ0wgSkQKQj8ACP6QHGjxQdJBCX8-bkwcu6GeykRDEHGR0dXIZ5PiThjtsKt7S7oRVZ8lJKpG259cOeT_wbDZbgiDzgdsBt-85PYOk_Q9hZXCQkMcloAK9pjSt2wtUmXlNpGLawpzMt70Oh0cUA84z5OGHqMlqbKWx6t_y0I2Gx-VYur1bk8rgYpQnAlgRTwUglgLixPkiAV-4Scm6OKsxJtPp9amBrZWIP5arG7lnRcnH9JqF06Nqn_5mDJh-qfqibOx8X4l5BmWc3YZxRz6789dak8RY_W1H_-2jCjynvyNKq-Pg3Gw6hGfqs4LFnu_rJWfY6FLlUJTd7W4i6iV_2ELtVuVbjbf1QB-UHkc7qL7dDCj8SG4o0Uzqq_fnsHEqjcHg?type=png)](https://mermaid.live/edit#pako:eNpVUbty3DAM_BUMi1iZ8Y1nXKpI40vh2q4spYBJ6I5zJMDhw3bi8wfdd9yPmZQiP1QRwC6wu3pVWgypXk1OnvUeY4b77chQP8spo3PdoJ0wgSkQKQj8ACP6QHGjxQdJBCX8-bkwcu6GeykRDEHGR0dXIZ5PiThjtsKt7S7oRVZ8lJKpG259cOeT_wbDZbgiDzgdsBt-85PYOk_Q9hZXCQkMcloAK9pjSt2wtUmXlNpGLawpzMt70Oh0cUA84z5OGHqMlqbKWx6t_y0I2Gx-VYur1bk8rgYpQnAlgRTwUglgLixPkiAV-4Scm6OKsxJtPp9amBrZWIP5arG7lnRcnH9JqF06Nqn_5mDJh-qfqibOx8X4l5BmWc3YZxRz6789dak8RY_W1H_-2jCjynvyNKq-Pg3Gw6hGfqs4LFnu_rJWfY6FLlUJTd7W4i6iV_2ELtVuVbjbf1QB-UHkc7qL7dDCj8SG4o0Uzqq_fnsHEqjcHg)
+
 ##### Mohamed et Laurent font passer l'entretien à Max, qui n'est pas géné par vscode
 
 - 17h00 : début de l'entretien, on demande à Max de cliquer sur le bouton "create codespace" du repo candidat
@@ -76,7 +100,7 @@ Il est conseillé de créer un nouveau repo git dédié pour le candidat/la cand
 - 17h45 : Max a fini d'implémenter. Comme il ne reste pas beaucoup de temps, Mohamed et Laurent enchaînent sur la 2e partie, et demandent à Max son avis sur comment améliorer les performances de l'application
 - 17h55 : Après cette discussion, tout le monde debriefe l'entretien.
 
-[![](https://mermaid.ink/img/pako:eNqNk71u2zAQgF_lwCUqEMO7BwNF3aFbgWaq1OEsnmzG_AN_krRx3id-Dr1Yj5Jl1UaGeuIdvzvyPsqvonWSxEp02j23ewwJHjaNBf4pGxNqXdVfAmFSzoLMUOjosaWldO2BwqJ1xrtIkP2vT2NdSlX94HIASZBwq2npQ3-KZNO5C4G-oxc38cHlRFX9zXjdn8wVhuPmhcyawc-PnAN5ly1B6N93msD0p6QoTNwBuwNW9Vf75BT3iVDOz5obR5Bo4whMtKfQVfX34La6fzdUDi6padtgjOwAdZs1kB3iy40kbYMiLt-Mi5K_sgeLxZqNTGaG8Dj5oABe5wgug3FcwEMp27kIMasntKkIYE65oFJ_GvSjlUpiWo52ppCOo6h_hPJJi_UxsaDI4-ThMch4dkF8MZuOw5DXBevjx2TxfksWC38-YAe183MNA88nDbs3uQtWzN5ic-4_p5oLymrocX6k-bWvs-JeGAoGleS_wWuhGpH2ZKgRK15K6pC_nUY09o1RzMn9-G1bsUoh073IvvjfKNwFNFOS77rbi1WHOnLk0f50zpzjt79fazGM)](https://mermaid.live/edit#pako:eNqNk0tu2zAQQK8y4CYqEMN7LwwUdRfdFWhWlboYiyObMX_gJ_1EuU98Dl2sQymyaiOLekXOvCE5b-Rn0TpJYiM67X62RwwJHnaNBf4pGxNqXdWfAmFSzoLMUOjosaW1dO2Jwqp1xrtIkP2PD1NdSlX94HIASZBwr2ntw3COZNPbKQT6jn65mQ8uJ6rqL8br4WyuMJySFzJrBj8-cgzkXbYEYXg9aAIznJOiMHMn7E5Y1Z_tk1N8ToRyf9Z8cASJNk7ATHsKXVV_DW6vh1dD5eISmtMGY2QHqNusgey4v7xI0j4o4vLdtCjxK3uwWm3ZyGxm3PazDwrgdY7gMhjHBdyUsp2LELN6QpuKAOaUCyoN51E_WqkkpvVkZ95SP4n6RyjftNr2iQVFbiePwyDj2QXxw2zqxyavC7b9-2TxfksWC3_eYUe1y7jGhpebxuxN7IIVs7fYEvvPrpaCshrPeBvSMu3rqLgXhoJBJflv8FyoRqQjGWrEhpeSOuRvpxGNfWEUc3LffttWbFLIdC-yL_53Cg8Bjdh0qCNH-bGH42Xn0X53bs6-_AWO-DHX)
+[![](https://mermaid.ink/img/pako:eNpVkUtuwjAQhq9iedNUAiF1mQUb2HRXqayadDHEA1j1S-NxHyLcB86Ri9VJSClZeWa-kb_fOcrGK5Sl3Bn_1RyAWGzWtRP50y4yGFNUK0Jg7Z1QSfR0DNDg--NIMRfVxicSCgXD1uAiUHeJ6Pi6g8I84LefePKJsaiebTDdxd5hMA4nMiDtiuqF_NZ0Z4s90remscItaczEejz0_TtxMZ8vs96kOZTtJIckgklR-CSszwtCPWi381HEpD_BcW-TOe1Jc3cZkoNTWgEvRtWpxHa0_pcu3zRftkzdOWbjNLwM2hAFYRZz3A45biEHs2uc2smZtEgWtMp_5dhTteQDWqxlmY8K6KOWtTtlDhL71x_XyJIp4Uym0AutNewJrCx3YGLuZqf94a8K4N68v0331F807hM6hbTyybEsn06_Ngm8uw?type=png)](https://mermaid.live/edit#pako:eNpVkUtuwjAQhq9iedNUAiF1mQUb2HRXqayadDHEA1j1S-NxHyLcB86Ri9VJSClZeWa-kb_fOcrGK5Sl3Bn_1RyAWGzWtRP50y4yGFNUK0Jg7Z1QSfR0DNDg--NIMRfVxicSCgXD1uAiUHeJ6Pi6g8I84LefePKJsaiebTDdxd5hMA4nMiDtiuqF_NZ0Z4s90remscItaczEejz0_TtxMZ8vs96kOZTtJIckgklR-CSszwtCPWi381HEpD_BcW-TOe1Jc3cZkoNTWgEvRtWpxHa0_pcu3zRftkzdOWbjNLwM2hAFYRZz3A45biEHs2uc2smZtEgWtMp_5dhTteQDWqxlmY8K6KOWtTtlDhL71x_XyJIp4Uym0AutNewJrCx3YGLuZqf94a8K4N68v0331F807hM6hbTyybEsn06_Ngm8uw)
 
 ## Résultats attendus pour le calcul de chaque produit
 
